@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore Himachal - Travel Website</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f4ee;
+    color: #26372d;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #20392d;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b7d4ae;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #b7d4ae;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #c4e1bc;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #a9c7a5;
+    color: #20392d;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #68776d;
+    line-height: 1.7;
+}
+
+/* HOME DESTINATION CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #68776d;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #426a4e;
+    font-weight: bold;
+}
+
+/* DESTINATION DETAILS */
+
+.destination {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    margin-bottom: 65px;
+    scroll-margin-top: 100px;
+}
+
+.destination:nth-child(even) img {
+    order: 2;
+}
+
+.destination img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.destination h3 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.destination p {
+    color: #647268;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.best {
+    background: #e1ebdf;
+    padding: 14px;
+    border-radius: 5px;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #315f3c;
+    font-weight: bold;
+}
+
+/* VIDEO SECTION */
+
+.video-section {
+    background: #20392d;
+    color: white;
+}
+
+.video-section h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.video-section p {
+    text-align: center;
+    color: #d4e0d5;
+    margin-bottom: 30px;
+}
+
+.videos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.video-box iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+}
+
+/* TRAVEL GUIDE */
+
+.months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.month-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 5px solid #587c5b;
+}
+
+.month-card h3 {
+    margin: 12px 0;
+    font-size: 23px;
+}
+
+.month-card p {
+    color: #68776d;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.month-card b {
+    color: #426a4e;
+}
+
+/* TABLE */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 25px;
+}
+
+th, td {
+    padding: 17px;
+    text-align: left;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+th {
+    background: #20392d;
+    color: white;
+}
+
+/* TIPS */
+
+.tips {
+    background: #e7ede4;
+}
+
+.tips h2 {
+    margin-bottom: 20px;
+}
+
+.tips ul {
+    padding-left: 25px;
+    line-height: 2.2;
+    color: #526457;
+}
+
+/* FOOTER */
+
+footer {
+    background: #182b22;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 768px) {
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #20392d;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .destination {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .destination:nth-child(even) img {
+        order: 0;
+    }
+
+    .videos {
+        grid-template-columns: 1fr;
+    }
+
+    .months {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .cards,
+    .months {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .destination img {
+        height: 250px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        ⛰ Explore<span>Himachal</span>
+    </div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#places">Places</a>
+        <a href="#videos">Videos</a>
+        <a href="#guide">Travel Guide</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Explore The Beauty Of
+            <span>Himachal Pradesh</span>
+        </h1>
+
+        <p>
+            Discover beautiful mountains, peaceful valleys,
+            amazing waterfalls and unforgettable destinations
+            in Himachal Pradesh.
+        </p>
+
+        <a href="#places" class="btn">
+            Explore Places →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- POPULAR PLACES -->
+
+<section id="places">
+
+    <div class="section-title">
+
+        <h2>Popular Places To Visit</h2>
+
+        <p>
+            Discover some of the most beautiful destinations
+            in Himachal Pradesh.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Manali">
+
+            <div class="card-content">
+
+                <h3>Manali</h3>
+
+                <p>
+                    Famous for mountains, snow, adventure sports
+                    and beautiful valleys.
+                </p>
+
+                <a href="#manali">Explore More →</a>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Shimla">
+
+            <div class="card-content">
+
+                <h3>Shimla</h3>
+
+                <p>
+                    Famous for Mall Road, The Ridge,
+                    colonial buildings and mountain views.
+                </p>
+
+                <a href="#shimla">Explore More →</a>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Dharamshala">
+
+            <div class="card-content">
+
+                <h3>Dharamshala</h3>
+
+                <p>
+                    A beautiful destination with monasteries,
+                    peaceful surroundings and mountain scenery.
+                </p>
+
+                <a href="#dharamshala">Explore More →</a>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85" alt="Dalhousie">
+
+            <div class="card-content">
+
+                <h3>Dalhousie</h3>
+
+                <p>
+                    Known for pine forests, beautiful hills
+                    and the famous Khajjiar meadow.
+                </p>
+
+                <a href="#dalhousie">Explore More →</a>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Kasol">
+
+            <div class="card-content">
+
+                <h3>Kasol</h3>
+
+                <p>
+                    A beautiful village beside the Parvati River,
+                    surrounded by forests and mountains.
+                </p>
+
+                <a href="#kasol">Explore More →</a>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Spiti Valley">
+
+            <div class="card-content">
+
+                <h3>Spiti Valley</h3>
+
+                <p>
+                    Famous for high-altitude desert landscapes,
+                    monasteries and beautiful villages.
+                </p>
+
+                <a href="#spiti">Explore More →</a>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DETAILED PLACES -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Explore Every Destination</h2>
+
+        <p>
+            Know more about the places and the best time to visit.
+        </p>
+
+    </div>
+
+
+    <div class="destination" id="manali">
+
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Manali mountains">
+
+        <div>
+
+            <h3>1. Manali</h3>
+
+            <p>
+                Manali is one of the most popular tourist
+                destinations in Himachal Pradesh.
+                Visit Solang Valley, Hadimba Temple,
+                Old Manali and Vashisht.
+            </p>
+
+            <p class="best">
+                <b>Best time:</b> March to June for sightseeing.
+                Late December to February for a chance of snow.
+            </p>
+
+            <a class="map-link"
+            href="https://www.google.com/maps/search/Manali+Himachal+Pradesh"
+            target="_blank">
+                View Location on Google Maps →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="destination" id="shimla">
+
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" alt="Shimla mountains">
+
+        <div>
+
+            <h3>2. Shimla</h3>
+
+            <p>
+                Shimla is the capital of Himachal Pradesh.
+                Visit Mall Road, The Ridge, Christ Church
+                and Kufri.
+            </p>
+
+            <p class="best">
+                <b>Best time:</b> March to June and October
+                to November. December to February for
+                possible snowfall.
+            </p>
+
+            <a class="map-link"
+            href="https://www.google.com/maps/search/Shimla+Himachal+Pradesh"
+            target="_blank">
+                View Location on Google Maps →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="destination" id="dharamshala">
+
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="Mountain landscape">
+
+        <div>
+
+            <h3>3. Dharamshala</h3>
+
+            <p>
+                Dharamshala is known for its beautiful
+                Dhauladhar mountain range, monasteries,
+                McLeod Ganj and Bhagsu Waterfall.
+            </p>
+
+            <p class="best">
+                <b>Best time:</b> March to June and
+                September to November.
+            </p>
+
+            <a class="map-link"
+            href="https://www.google.com/maps/search/Dharamshala+Himachal+Pradesh"
+            target="_blank">
+                View Location on Google Maps →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="destination" id="dalhousie">
+
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85" alt="Dalhousie scenery">
+
+        <div>
+
+            <h3>4. Dalhousie</h3>
+
+            <p>
+                Dalhousie is famous for its green forests,
+                beautiful valleys and peaceful atmosphere.
+                Khajjiar is a popular nearby attraction.
+            </p>
+
+            <p class="best">
+                <b>Best time:</b> March to June and
+                September to November.
+            </p>
+
+            <a class="map-link"
+            href="https://www.google.com/maps/search/Dalhousie+Himachal+Pradesh"
+            target="_blank">
+                View Location on Google Maps →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="destination" id="kasol">
+
+        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85" alt="Kasol forest">
+
+        <div>
+
+            <h3>5. Kasol</h3>
+
+            <p>
+                Kasol is a beautiful village in Parvati Valley.
+                It is famous for the Parvati River,
+                mountain scenery and nearby village walks.
+            </p>
+
+            <p class="best">
+                <b>Best time:</b> March to June and
+                September to November.
+            </p>
+
+            <a class="map-link"
+            href="https://www.google.com/maps/search/Kasol+Himachal+Pradesh"
+            target="_blank">
+                View Location on Google Maps →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="destination" id="spiti">
+
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85" alt="Spiti Valley mountains">
+
+        <div>
+
+            <h3>6. Spiti Valley</h3>
+
+            <p>
+                Spiti Valley is famous for its high mountains,
+                ancient monasteries, beautiful villages
+                and unique landscapes.
+            </p>
+
+            <p class="best">
+                <b>Best time:</b> Mid-June to September.
+                Early October can also be beautiful,
+                but conditions become colder.
+            </p>
+
+            <a class="map-link"
+            href="https://www.google.com/maps/search/Kaza+Spiti+Himachal+Pradesh"
+            target="_blank">
+                View Location on Google Maps →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VIDEO GALLERY -->
+
+<section class="video-section" id="videos">
+
+    <h2>Explore Himachal Through Videos</h2>
+
+    <p>
+        Watch travel videos and discover the beauty
+        of Himachal Pradesh.
+    </p>
+
+    <div class="videos">
+
+        <div class="video-box">
+
+            <iframe
+            src="https://www.youtube-nocookie.com/embed/Mh7dl2IIs3I"
+            title="Himachal travel video"
+            allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <div class="video-box">
+
+            <iframe
+            src="https://www.youtube-nocookie.com/embed/fRUOAH9TVRE"
+            title="Spiti Valley travel video"
+            allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRAVEL GUIDE -->
+
+<section id="guide">
+
+    <div class="section-title">
+
+        <h2>Best Months To Visit Himachal</h2>
+
+        <p>
+            Select the right season for your mountain trip.
+        </p>
+
+    </div>
+
+    <div class="months">
+
+        <div class="month-card">
+
+            <b>JANUARY – FEBRUARY</b>
+
+            <h3>Winter Season</h3>
+
+            <p>
+                Visit Shimla, Manali, Kufri and Dalhousie
+                for winter scenery and a chance of snowfall.
+                Check weather and road conditions.
+            </p>
+
+        </div>
+
+
+        <div class="month-card">
+
+            <b>MARCH – APRIL</b>
+
+            <h3>Spring Season</h3>
+
+            <p>
+                Great for visiting Shimla, Manali,
+                Dharamshala and Dalhousie.
+                The weather becomes milder.
+            </p>
+
+        </div>
+
+
+        <div class="month-card">
+
+            <b>MAY – JUNE</b>
+
+            <h3>Summer Season</h3>
+
+            <p>
+                Good for sightseeing in the lower hills.
+                Spiti routes may begin opening as snow clears.
+            </p>
+
+        </div>
+
+
+        <div class="month-card">
+
+            <b>JULY – AUGUST</b>
+
+            <h3>Monsoon Season</h3>
+
+            <p>
+                Heavy rainfall and landslides can affect
+                travel. Check local advisories before travelling.
+            </p>
+
+        </div>
+
+
+        <div class="month-card">
+
+            <b>SEPTEMBER – OCTOBER</b>
+
+            <h3>Autumn Season</h3>
+
+            <p>
+                Often a good time for clear mountain views
+                in Shimla, Manali, Kasol and Dharamshala.
+            </p>
+
+        </div>
+
+
+        <div class="month-card">
+
+            <b>NOVEMBER – DECEMBER</b>
+
+            <h3>Winter Begins</h3>
+
+            <p>
+                Good for quieter hill-town visits.
+                Temperatures become colder and snowfall
+                is possible at higher locations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DESTINATION TABLE -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Quick Travel Planner</h2>
+
+        <p>
+            Find the best recommended months for each destination.
+        </p>
+
+    </div>
+
+    <div style="overflow-x:auto">
+
+        <table>
+
+            <tr>
+                <th>Place</th>
+                <th>Best Months</th>
+                <th>Famous For</th>
+            </tr>
+
+            <tr>
+                <td>Manali</td>
+                <td>March–June, late Dec–Feb</td>
+                <td>Mountains and snow</td>
+            </tr>
+
+            <tr>
+                <td>Shimla</td>
+                <td>March–June, Oct–Nov</td>
+                <td>Mall Road and heritage</td>
+            </tr>
+
+            <tr>
+                <td>Dharamshala</td>
+                <td>March–June, Sep–Nov</td>
+                <td>Monasteries and mountains</td>
+            </tr>
+
+            <tr>
+                <td>Dalhousie</td>
+                <td>March–June, Sep–Nov</td>
+                <td>Khajjiar and forests</td>
+            </tr>
+
+            <tr>
+                <td>Kasol</td>
+                <td>March–June, Sep–Nov</td>
+                <td>Parvati Valley</td>
+            </tr>
+
+            <tr>
+                <td>Spiti Valley</td>
+                <td>Mid-June–September</td>
+                <td>High-altitude desert</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- TRAVEL TIPS -->
+
+<section class="tips">
+
+    <h2>Important Travel Tips</h2>
+
+    <ul>
+
+        <li>Always check the weather before travelling.</li>
+
+        <li>Carry warm clothes even during summer.</li>
+
+        <li>Check road conditions before starting your journey.</li>
+
+        <li>Allow extra travel time for mountain roads.</li>
+
+        <li>Respect local culture and keep the mountains clean.</li>
+
+        <li>Take time to adjust to high altitude in Spiti Valley.</li>
+
+    </ul>
+
+    <p style="margin-top:20px">
+        For official travel information visit:
+        <a href="https://himachaltourism.gov.in/"
+        target="_blank"
+        style="color:#315f3c;font-weight:bold">
+        Himachal Tourism Website →
+        </a>
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>⛰ Explore Himachal</h2>
+
+    <p>
+        Discover Mountains | Explore Nature | Create Memories
+    </p>
+
+    <p>
+        Himachal Pradesh, India
+    </p>
+
+    <p>
+        © 2026 Explore Himachal. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+
+    document.getElementById("navbar").classList.toggle("show");
+
+}
+
+// Close mobile menu after clicking a navigation link
+
+document.querySelectorAll("#navbar a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        document.getElementById("navbar").classList.remove("show");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
